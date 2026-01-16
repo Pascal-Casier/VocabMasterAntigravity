@@ -1,0 +1,49 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  id          String       @id @default(cuid())
+  email       String       @unique
+  password    String
+  createdAt   DateTime     @default(now())
+  dictionaries Dictionary[]
+}
+
+model Dictionary {
+  id          String   @id @default(cuid())
+  name        String
+  description String?
+  userId      String
+  createdAt   DateTime @default(now())
+  
+  user        User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  words       Word[]
+  
+  @@index([userId])
+}
+
+model Word {
+  id              String   @id @default(cuid())
+  frenchWord      String
+  translation     String
+  note            String?
+  masteryLevel    Int      @default(1)
+  correctAnswers  Int      @default(0)
+  totalAttempts   Int      @default(0)
+  dictionaryId    String
+  createdAt       DateTime @default(now())
+  
+  dictionary      Dictionary @relation(fields: [dictionaryId], references: [id], onDelete: Cascade)
+  
+  @@index([dictionaryId])
+  @@index([masteryLevel])
+}

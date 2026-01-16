@@ -1,0 +1,19 @@
+.container {
+    display: flex;
+    align-items: center;
+    gap: var(--spacing-sm);
+}
+
+.stars {
+    display: flex;
+    gap: 2px;
+}
+
+.star {
+    transition: all 0.2s ease;
+}
+
+.label {
+    font-size: 0.875rem;
+    font-weight: 500;
+}
